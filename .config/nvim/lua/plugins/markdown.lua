@@ -1,6 +1,19 @@
 return {
-  -- markdown preview rendered in the terminal (inline images via Kitty Graphics Protocol)
-  -- requires Neovim >= 0.12 and a compatible terminal (kitty / WezTerm / Ghostty)
+  -- rendu in situ (tableaux, titres, etc. directement dans le buffer)
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+    ft = { "markdown" },
+    opts = {
+      file_types = { "markdown" },
+      -- tableaux pipe rendus avec bordures alignées directement dans le buffer
+      pipe_table = { enabled = true },
+      -- preset par défaut : headings, blocs de code, listes, etc.
+      heading = { enabled = true },
+      bullet = { enabled = true },
+    },
+  },
+  -- markdown preview
   {
     "delphinus/md-render.nvim",
     version = "*",

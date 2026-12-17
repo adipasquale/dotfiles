@@ -10,6 +10,17 @@ return {
       },
       lazy = false, -- neo-tree will lazily load itself
       config = function()
+        require("neo-tree").setup({
+          enable_git_status = true, -- icône + couleur de statut git sur chaque fichier de la barre
+          git_status_async = true, -- calcul du statut en arrière-plan
+          filesystem = {
+            filtered_items = {
+              visible = true, -- affiche les fichiers cachés (dotfiles)
+              hide_dotfiles = false,
+              hide_gitignored = true, -- continue de respecter le .gitignore
+            },
+          },
+        })
         vim.keymap.set("n", "<leader>fe", ":Neotree filesystem reveal left <CR>", {})
       end,
     },

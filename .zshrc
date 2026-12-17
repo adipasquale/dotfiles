@@ -45,8 +45,6 @@ eval "$(mise activate zsh)"
 
 export POSTGRES_USER=adipasquale
 
-export EUROUTER_API_KEY=$(security find-generic-password -a "$USER" -s "kilo-eurouter-api-key" -w 2>/dev/null)
-
 
 [[ -f ~/.zsh/completion/scalingo_complete.zsh ]] && source ~/.zsh/completion/scalingo_complete.zsh
 
