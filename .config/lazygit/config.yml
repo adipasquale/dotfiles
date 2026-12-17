@@ -7,7 +7,8 @@ git:
     - production
   commit:
     autoWrapCommitMessage: false
-  skipHookPrefix: WIP
+  skipHookPrefixes:
+    - WIP
 os:
   editPreset: nvim-remote
 keybinding:

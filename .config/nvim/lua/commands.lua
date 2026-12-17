@@ -66,3 +66,16 @@ vim.api.nvim_create_user_command("OpenChangedFiles", function()
   end
   vim.cmd("Gitsigns change_base " .. base)
 end, {})
+
+-- open the PR linked to the current branch in octo.nvim, ready to edit its description.
+-- save with :w (or <C-s>) to push the updated description to GitHub.
+vim.api.nvim_create_user_command("GhPrEdit", function()
+  local url = vim.fn.trim(vim.fn.system({ "gh", "pr", "view", "--json", "url", "--jq", ".url" }))
+  if vim.v.shell_error ~= 0 or url == "" then
+    vim.notify("Aucune PR trouvée pour la branche courante — <leader>gP pour en créer une", vim.log.levels.WARN)
+    return
+  end
+  vim.cmd("Octo " .. url)
+end, { desc = "GitHub: éditer la PR de la branche courante" })
+
+vim.keymap.set("n", "<leader>ge", "<cmd>GhPrEdit<cr>", { desc = "GitHub: edit PR branche courante" })

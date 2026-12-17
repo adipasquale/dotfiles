@@ -29,6 +29,11 @@ return {
     "AndrewRadev/splitjoin.vim",
   },
 
+  -- crm et crs change le mot courant en snake case ou upper case
+  {
+    "tpope/vim-abolish",
+  },
+
   -- -- fix :W typo
   -- -- disabled because it breaks GBrowse
   -- -- {

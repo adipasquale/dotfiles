@@ -71,19 +71,38 @@ return {
     "tpope/vim-rhubarb",
   },
 
-  -- GitHub things
-  -- {
-  --   "pwntester/octo.nvim",
-  --   requires = {
-  --     "nvim-lua/plenary.nvim",
-  --     "nvim-telescope/telescope.nvim",
-  --     "nvim-tree/nvim-web-devicons",
-  --   },
-  --   config = function()
-  --     require("octo").setup()
-  --     vim.treesitter.language.register("markdown", "octo") -- utilise le bon markdown parsing
-  --   end,
-  -- },
+  -- GitHub: browse/edit issues & PRs (descriptions incluses) from Neovim.
+  -- Ouvre une PR avec :Octo pr edit <num>, édite le markdown, puis :w pour sauver.
+  {
+    "pwntester/octo.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-telescope/telescope.nvim",
+      "nvim-tree/nvim-web-devicons",
+    },
+    cmd = "Octo",
+    keys = {
+      { "<leader>gp", "<cmd>Octo pr list<cr>", desc = "GitHub: list PRs" },
+      { "<leader>gP", "<cmd>Octo pr create<cr>", desc = "GitHub: create PR" },
+      { "<leader>gi", "<cmd>Octo issue list<cr>", desc = "GitHub: list issues" },
+    },
+    config = function()
+      require("octo").setup({
+        picker = "telescope",
+        default_remote = { "upstream", "origin" },
+      })
+      -- Treat octo buffers (PR/issue descriptions) as markdown so markdown tooling
+      -- works on them: md-render.nvim preview (<leader>mt), markdown ftplugin, treesitter.
+      -- Safe: octo.nvim hooks its autocmds on the buffer name (octo://*), not the
+      -- filetype, so :w still saves the description back to GitHub.
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "octo",
+        callback = function(args)
+          vim.bo[args.buf].filetype = "markdown"
+        end,
+      })
+    end,
+  },
 
   -- basic wrapper for fzf
   { "junegunn/fzf" },

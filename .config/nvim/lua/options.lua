@@ -17,8 +17,8 @@ o.tabstop = 2
 o.softtabstop = 2
 
 -- Folding
-vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+-- foldmethod/foldexpr are set per window by nvim-ufo (lua/plugins/folding.lua);
+-- a manual treesitter foldexpr here conflicts with ufo and breaks `za`
 vim.opt.foldenable = true
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99

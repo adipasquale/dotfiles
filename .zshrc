@@ -1,6 +1,7 @@
 plugins=(poetry rails)
 ZSH_THEME="amuse"
 source ~/.oh-my-zsh/oh-my-zsh.sh
+printf '\033]11;#15191e\007' # force la couleur du fond des terminaux
 
 # show active gh user (yellow) after the git branch in the amuse theme prompt
 gh_user_prompt_info() {
@@ -32,9 +33,6 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 alias ber='bundle exec rspec'
 
-export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
-export PATH="/opt/homebrew/opt/libpq@16/bin:$PATH"
-export PATH="/opt/homebrew/opt/mysql@8.4/bin:$PATH"
 
 alias cdr="cd ~/dev/rdv-service-public"
 
@@ -54,4 +52,5 @@ export EUROUTER_API_KEY=$(security find-generic-password -a "$USER" -s "kilo-eur
 
 # for devbox
 export PATH="$HOME/.local/bin:$PATH"
+
 

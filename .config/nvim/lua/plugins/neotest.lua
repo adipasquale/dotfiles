@@ -11,8 +11,10 @@ return {
       require("neotest").setup({
         adapters = {
           require("neotest-rspec")({
+            -- bin/rspec boots through Spring (spring-commands-rspec in the Gemfile),
+            -- much faster than a fresh `bundle exec rspec` per run
             rspec_cmd = function()
-              return { "bundle", "exec", "rspec" }
+              return { "bin/rspec" }
             end,
           }),
         },
@@ -28,7 +30,7 @@ return {
         desc = "run file",
       },
       {
-        "<leader>tt",
+        "<leader>ta",
         function()
           require("neotest").run.run(vim.uv.cwd())
         end,
@@ -63,14 +65,14 @@ return {
         desc = "show output",
       },
       {
-        "<leader>to",
+        "<leader>tO",
         function()
           require("neotest").output_panel.toggle()
         end,
         desc = "toggle output panel",
       },
       {
-        "<leader>ts",
+        "<leader>tS",
         function()
           require("neotest").run.stop()
         end,
